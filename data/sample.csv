@@ -1,0 +1,11 @@
+timestamp,username,source_ip,result
+2026-11-01T10:00:00Z,alice,192.0.2.10,failure
+2026-11-01T10:00:30Z,alice,192.0.2.10,failure
+2026-11-01T10:01:00Z,bob,192.0.2.20,success
+2026-11-01T10:01:30Z,alice,192.0.2.10,failure
+2026-11-01T10:02:00Z,alice,192.0.2.10,failure
+2026-11-01T10:02:30Z,alice,192.0.2.10,failure
+2026-11-01T10:03:00Z,alice,192.0.2.10,success
+2026-11-01T10:04:00Z,bob,192.0.2.20,failure
+2026-11-01T10:04:30Z,bob,192.0.2.20,failure
+2026-11-01T10:05:00Z,bob,192.0.2.20,success

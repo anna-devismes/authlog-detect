@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Authlog Detect</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #172033;
+            background: #f5f7fb;
+        }
+
+        form {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: end;
+            margin: 24px 0;
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+        }
+
+        input, select, button {
+            font: inherit;
+            padding: 8px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dce2eb;
+        }
+
+        th {
+            background: #e8edf5;
+        }
+    </style>
+</head>
+<body>
+    <h1>Authlog Detect</h1>
+    <p>Authentication alerts and detection parameters.</p>
+
+    <form method="get">
+        <label>
+            Detection rule
+            <select name="rule">
+                <option value="">All rules</option>
+                {% for rule in rules %}
+                    <option
+                        value="{{ rule['rule'] }}"
+                        {% if selected_rule == rule['rule'] %}selected{% endif %}
+                    >
+                        {{ rule['rule'] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Source IP
+            <input
+                name="ip"
+                value="{{ selected_ip }}"
+                placeholder="192.0.2.10"
+            >
+        </label>
+
+        <button type="submit">Filter</button>
+        <a href="{{ url_for('index') }}">Reset</a>
+    </form>
+
+    <p>{{ alerts | length }} alerts match your filters.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rule</th>
+                    <th>Source IP</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Threshold</th>
+                    <th>Window (minutes)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alert in alerts %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('alert_detail', alert_id=alert['alert_id']) }}">
+                                {{ alert['rule'] }}
+                            </a>
+                        </td>
+                        <td>{{ alert['source_ip'] }}</td>
+                        <td>{{ alert['start_time'] }}</td>
+                        <td>{{ alert['end_time'] }}</td>
+                        <td>{{ alert['threshold'] }}</td>
+                        <td>{{ alert['window_minutes'] }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">No matching alerts.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

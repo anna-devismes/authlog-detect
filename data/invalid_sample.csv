@@ -1,0 +1,6 @@
+timestamp,username,source_ip,result
+2026-11-01T10:00:00Z,,192.0.2.10,failure
+2026-11-01T10:00:00Z,alice,not-an-ip,failure
+2026-11-01T10:00:00Z,alice,192.0.2.10,unknown
+2026-11-01T10:00:00Z,alice
+2026-11-01T10:00:00Z,alice,192.0.2.10,failure,extra
